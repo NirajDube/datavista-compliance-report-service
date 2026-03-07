@@ -5,41 +5,46 @@ import org.genc.datavista.compliancereportservice.service.ComplianceReportServic
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.util.List;
 
 @Service
 public class ComplianceReportServiceImpl implements ComplianceReportService {
 
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
 
-    public ComplianceReportServiceImpl(RestTemplate restTemplate) {
-        this.restTemplate = restTemplate;
+    public ComplianceReportServiceImpl(RestClient.Builder restClientBuilder) {
+        this.restClient = restClientBuilder.build();
     }
 
     @Override
     public List<ReportResponseDTO> getAllReports() {
-        // Eureka translates "governance-service" to the real IP/Port
         String url = "http://governance-service/api/v1/compliance-reports";
 
-        return restTemplate.exchange(
-                url,
-                HttpMethod.GET,
-                null,
-                new ParameterizedTypeReference<List<ReportResponseDTO>>() {}
-        ).getBody();
+        return restClient.get()
+                .uri(url)
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<ReportResponseDTO>>() {});
     }
 
     @Override
     public ReportResponseDTO getReportById(Long id) {
         String url = "http://governance-service/api/v1/compliance-reports/" + id;
-        return restTemplate.getForObject(url, ReportResponseDTO.class);
+        
+        return restClient.get()
+                .uri(url)
+                .retrieve()
+                .body(ReportResponseDTO.class);
     }
 
     @Override
     public void generateSnapshot() {
         String url = "http://governance-service/api/v1/compliance-reports/generate";
-        restTemplate.postForObject(url, null, String.class);
+        
+        restClient.post()
+                .uri(url)
+                .retrieve()
+                .toBodilessEntity();
     }
 }

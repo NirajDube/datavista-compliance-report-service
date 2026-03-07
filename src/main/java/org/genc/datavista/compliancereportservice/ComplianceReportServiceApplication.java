@@ -6,7 +6,8 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 @SpringBootApplication
 @EnableDiscoveryClient
-public class ComplianceReportServiceApplication {
+public class
+ComplianceReportServiceApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ComplianceReportServiceApplication.class, args);

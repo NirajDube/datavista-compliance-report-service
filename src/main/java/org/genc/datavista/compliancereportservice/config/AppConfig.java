@@ -3,20 +3,23 @@ package org.genc.datavista.compliancereportservice.config;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @Configuration
 public class AppConfig {
 
     /**
-     * By adding @LoadBalanced, this RestTemplate bean is enhanced with
-     * client-side load balancing capabilities. When you use a URL like
-     * "http://governance-service/...", it will automatically resolve
-     * the service name using Eureka Service Discovery.
+     * Using RestClient.Builder instead of RestTemplate
      */
     @Bean
     @LoadBalanced
-    public RestTemplate restTemplate() {
-        return new RestTemplate();
+    public RestClient.Builder restClientBuilder() {
+        return RestClient.builder();
     }
+    
+    // @Bean
+    // @LoadBalanced
+    // public RestTemplate restTemplate() {
+    //     return new RestTemplate();
+    // }
 }
